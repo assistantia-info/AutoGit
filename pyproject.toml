@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "autogit"
+version = "0.2.0"
+description = "CLI Python universelle pour Git -- securite absolue (jamais de suppression locale), multi-plateforme, menu interactif, mode --auto, integration Claude API optionnelle, API HTTP optionnelle pour pilotage LLM distant."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.8"
+authors = [
+    { name = "Fabrice", email = "fabrice@electra.local" }
+]
+keywords = ["git", "cli", "standalone", "safety", "anthropic", "llm", "ai", "api"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Version Control :: Git",
+]
+dependencies = []
+
+[project.optional-dependencies]
+ai = ["anthropic>=0.39.0"]
+server = []  # API HTTP stdlib, aucune dependance externe requise
+test = ["pytest>=7.0"]
+
+[project.scripts]
+autogit = "autogit.cli:main"
+autogit-server = "autogit.server:main"
+
+[project.urls]
+Homepage = "https://github.com/fabrice/autogit"
+Repository = "https://github.com/fabrice/autogit"
+
+[tool.hatch.build.targets.wheel]
+packages = ["autogit"]

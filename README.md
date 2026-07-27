@@ -6,6 +6,10 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 [![OS: Windows|Linux|macOS](https://img.shields.io/badge/OS-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](#)
+[![Built with Electra](https://img.shields.io/badge/built%20with-Electra-6A0DAD.svg)](https://github.com/assistantia-info)
+
+> Extrait d'[Electra](https://github.com/assistantia-info) — un système IA agentique auto-évolutif, LLM-agnostique.
+> Conçu par un non-codeur. Aucune ligne de code écrite manuellement.
 
 ---
 
@@ -42,7 +46,7 @@ assert_no_local_deletion(["rm", "--cached", "file.py"])  # → OK (désindexe se
 
 ### Origine réelle
 
-Cette politique est née d'un incident survenu pendant le développement d'[Electra](https://github.com/fabrice/electra) : `git clean -fd` a supprimé par **deux fois** un fichier critique non suivi. Deux restaurations manuelles plus tard, `security.py` et `assert_no_local_deletion()` ont été écrits. `autogit` est l'extraction standalone de cette solution.
+Cette politique est née d'un incident survenu pendant le développement d'[Electra](https://github.com/assistantia-info) : `git clean -fd` a supprimé par **deux fois** un fichier critique non suivi. Deux restaurations manuelles plus tard, `security.py` et `assert_no_local_deletion()` ont été écrits. `autogit` est l'extraction standalone de cette solution.
 
 ---
 
@@ -379,7 +383,7 @@ autogit/
 
 ## Origine du projet
 
-`autogit` est extrait d'[Electra](https://github.com/fabrice/electra), un système agentique LLM-agnostique. La version Electra dépendait d'un service HTTP AutoGit (port 8002) ; la version standalone a été réécrite pour utiliser `subprocess` directement, supprimant toute dépendance réseau. La politique de sécurité absolue (jamais de suppression locale) est issue d'un incident réel survenu pendant le développement d'Electra, où `git clean -fd` a supprimé par deux fois un fichier non suivi critique.
+`autogit` est extrait d'[Electra](https://github.com/assistantia-info), un système agentique LLM-agnostique auto-évolutif. La version Electra dépendait d'un service HTTP AutoGit (port 8002) ; la version standalone a été réécrite pour utiliser `subprocess` directement, supprimant toute dépendance réseau. La politique de sécurité absolue (jamais de suppression locale) est issue d'un incident réel survenu pendant le développement d'Electra, où `git clean -fd` a supprimé par deux fois un fichier non suivi critique.
 
 ## Licence
 
@@ -403,3 +407,26 @@ Toute PR introduisant une des opérations suivantes sera rejetée :
 - Toute fonction qui contourne `assert_no_local_deletion`
 
 La sécurité absolue est l'identité du projet. Pas de compromis.
+
+---
+
+## English summary
+
+**autogit** is a Python CLI for Git where deleting local files is technically impossible — the guard is enforced in code, not documentation.
+
+**Why it exists:** during development of [Electra](https://github.com/assistantia-info), `git clean -fd` wiped a critical file twice. The fix became a standalone tool.
+
+**Key features:**
+- `autogit sync -m "msg"` — commit + push in one command
+- `autogit exclude file` — remove from repo without touching disk
+- `autogit --auto` — cron-friendly non-interactive mode
+- Optional Claude API integration (`ai-commit`, `ai-resolve`, `ai-summary`)
+- Optional HTTP API for remote LLM control (`autogit-server`)
+- Zero dependencies (stdlib only). Provider-agnostic: GitHub, GitLab, Gitea, any git server.
+
+```bash
+pip install autogit
+autogit sync -m "feat: my first commit"
+```
+
+Built with [Electra](https://github.com/assistantia-info) — a self-evolving AI system. By a non-coder. Zero lines written manually.
